@@ -16,7 +16,7 @@ White steps are open to an agent. Blue steps need a signed-in person.
 
 ## What you need
 
-- A Jira Cloud site with the Axiom app installed. Confluence is optional. Axiom is not on the Atlassian Marketplace; Codegeist judges have the install link in the entry's testing instructions, and anyone else can ask for one in this repository's issues.
+- An Atlassian Cloud site that has both Jira and Confluence, with the Axiom app installed on them. Axiom is not on the Atlassian Marketplace; Codegeist judges have the install link in the entry's testing instructions, and anyone else can ask for one in this repository's issues.
 - A site administrator who has turned on **Expose tools to MCP-compatible apps** for Axiom in Atlassian Administration.
 - One visit to Axiom in Jira by a person, to choose a starting point.
 - An MCP client that supports Streamable HTTP and OAuth.
