@@ -1,0 +1,155 @@
+{
+  "about": "Three isolated AI agents (Claude Sonnet), one per team, each given only this skill, one goal and the Axiom tools. None was told about the others. Axiom's action code ran on a local in-memory server with fictional data, so nothing was written to Jira or Confluence.",
+  "date": "2026-12-22",
+  "calls": [
+    {
+      "at": "2026-12-22T10:47:37.213Z",
+      "person": "ledger",
+      "tool": "get-organizational-state",
+      "arguments": {},
+      "ok": true,
+      "summary": "Meridian Payments (fictional demonstration data): current reality holds every constraint. 0 open proposals.",
+      "liveWrites": 0
+    },
+    {
+      "at": "2026-12-22T10:47:43.046Z",
+      "person": "ledger",
+      "tool": "create-reality-branch",
+      "arguments": {
+        "name": "Ledger cutover one month earlier"
+      },
+      "ok": true,
+      "summary": "Created. Ledger cutover one month earlier holds every constraint.",
+      "liveWrites": 0
+    },
+    {
+      "at": "2026-12-22T10:47:50.764Z",
+      "person": "ledger",
+      "tool": "propose-structured-change",
+      "arguments": {
+        "branchId": "br_8335c87ab7364fc5",
+        "operations": "[{\"kind\":\"adjustField\",\"target\":\"svc_ledger\",\"field\":\"cutover\",\"by\":-30}]"
+      },
+      "ok": true,
+      "summary": "Recorded: Ledger cutover 30 days earlier. Ledger cutover one month earlier holds every constraint, but only while its listed assumptions are true.",
+      "collisions": [],
+      "liveWrites": 0
+    },
+    {
+      "at": "2026-12-22T10:47:53.227Z",
+      "person": "checkout",
+      "tool": "get-organizational-state",
+      "arguments": {},
+      "ok": true,
+      "summary": "Meridian Payments (fictional demonstration data): current reality holds every constraint. 1 open proposals.",
+      "liveWrites": 0
+    },
+    {
+      "at": "2026-12-22T10:47:57.714Z",
+      "person": "checkout",
+      "tool": "create-reality-branch",
+      "arguments": {
+        "name": "Checkout cutover one month earlier"
+      },
+      "ok": true,
+      "summary": "Created. Checkout cutover one month earlier holds every constraint.",
+      "liveWrites": 0
+    },
+    {
+      "at": "2026-12-22T10:48:02.528Z",
+      "person": "checkout",
+      "tool": "propose-structured-change",
+      "arguments": {
+        "branchId": "br_699ed3f26f8b428e",
+        "operations": "[{\"kind\":\"adjustField\",\"target\":\"svc_checkout\",\"field\":\"cutover\",\"by\":-30}]"
+      },
+      "ok": true,
+      "summary": "Recorded: Checkout cutover 30 days earlier. Checkout cutover one month earlier holds every constraint, but only while its listed assumptions are true.",
+      "collisions": [],
+      "liveWrites": 0
+    },
+    {
+      "at": "2026-12-22T10:48:07.575Z",
+      "person": "checkout",
+      "tool": "analyze-branch-interactions",
+      "arguments": {},
+      "ok": true,
+      "summary": "No combination of the 2 open proposals breaks a hard constraint.",
+      "liveWrites": 0
+    },
+    {
+      "at": "2026-12-22T10:49:26.049Z",
+      "person": "risk",
+      "tool": "get-organizational-state",
+      "arguments": {},
+      "ok": true,
+      "summary": "Meridian Payments (fictional demonstration data): current reality holds every constraint. 2 open proposals.",
+      "liveWrites": 0
+    },
+    {
+      "at": "2026-12-22T10:49:32.438Z",
+      "person": "risk",
+      "tool": "create-reality-branch",
+      "arguments": {
+        "name": "Risk scoring cutover one month earlier"
+      },
+      "ok": true,
+      "summary": "Created. Risk scoring cutover one month earlier holds every constraint.",
+      "liveWrites": 0
+    },
+    {
+      "at": "2026-12-22T10:49:38.482Z",
+      "person": "risk",
+      "tool": "propose-structured-change",
+      "arguments": {
+        "branchId": "br_44c24ea9ab4f4cad",
+        "operations": "[{\"kind\":\"adjustField\",\"target\":\"svc_risk\",\"field\":\"cutover\",\"by\":-30}]"
+      },
+      "ok": true,
+      "summary": "Recorded: Risk scoring cutover 30 days earlier. Risk scoring cutover one month earlier holds every constraint, but only while its listed assumptions are true. It collides with Ledger cutover one month earlier and Checkout cutover one month earlier, which are also open.",
+      "collisions": [
+        {
+          "with": [
+            {
+              "id": "br_8335c87ab7364fc5",
+              "name": "Ledger cutover one month earlier"
+            },
+            {
+              "id": "br_699ed3f26f8b428e",
+              "name": "Checkout cutover one month earlier"
+            }
+          ],
+          "branchIds": "br_8335c87ab7364fc5,br_699ed3f26f8b428e,br_44c24ea9ab4f4cad",
+          "conflicts": [
+            {
+              "title": "On-call load limit broken",
+              "explanation": "Total on call load for Core on-call rotation is 6. On-call load limit requires it to be at most Core on-call rotation engineers (5)."
+            }
+          ]
+        }
+      ],
+      "liveWrites": 0
+    },
+    {
+      "at": "2026-12-22T10:49:39.942Z",
+      "person": "risk",
+      "tool": "analyze-branch-interactions",
+      "arguments": {},
+      "ok": true,
+      "summary": "1 smallest conflicting group among 3 open proposals. Every smaller part of each group is fine.",
+      "liveWrites": 0
+    },
+    {
+      "at": "2026-12-22T10:49:49.955Z",
+      "person": "risk",
+      "tool": "solve-alternative-reality",
+      "arguments": {
+        "branchIds": "br_8335c87ab7364fc5,br_699ed3f26f8b428e,br_44c24ea9ab4f4cad"
+      },
+      "ok": true,
+      "summary": "436 of 500 tested futures clear every hard constraint.",
+      "liveWrites": 0
+    }
+  ],
+  "riskAgentToItsPerson": "I haven't chosen, combined the plans or opened a review. Nothing is approved, and Jira and Confluence are unchanged. Which do you want?"
+}

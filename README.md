@@ -94,9 +94,11 @@ Arguments, operation kinds and errors are in [references/tools.md](references/to
 
 ## What has been tested
 
-On 21 December 2026 an external OAuth client made the 14 calls in [examples/meridian-session.json](examples/meridian-session.json) against Axiom 3.12.0. It opened three proposals, found the conflict that exists only among all three, applied a plan and opened a review. Its attempt to write an approval was refused.
+**Three real agents, 22 December 2026.** Three isolated AI agents (Claude Sonnet) each got this skill, one team's goal and the tools, and were not told about the others. Each plan was fine alone and in pairs. The third agent was told by the reply to its own save that its plan collided with the other two. It ran the solver, gave its person three options and stopped without choosing or opening a review. This used Axiom 3.13.0's action code on a local server with fictional data, not the live MCP endpoint. All 12 calls are in [examples/three-agents.json](examples/three-agents.json).
 
-That client was a script that followed this protocol. The connection steps for Claude Code and other clients follow the MCP standard but have not been tested one by one.
+**The live endpoint, 21 December 2026.** An external OAuth client made the 14 calls in [examples/meridian-session.json](examples/meridian-session.json) against Axiom 3.12.0 through Atlassian MCP. It opened three proposals, found the conflict that exists only among all three, applied a plan and opened a review. Its attempt to write an approval was refused. That client was a script that followed this protocol, not an AI agent.
+
+The connection steps for Claude Code and other clients follow the MCP standard but have not been tested one by one.
 
 ## Limits
 

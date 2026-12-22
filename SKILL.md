@@ -31,9 +31,9 @@ Verdicts:
 ## The loop
 
 1. `get-organizational-state`. Note object ids, policies, cause-and-effect assumptions and open proposals.
-2. `create-reality-branch`, then `propose-structured-change`.
+2. `create-reality-branch`, then `propose-structured-change`. Its reply already lists `collisionsWithOpenProposals`: every smallest group of open proposals your change breaks a limit with. Tell the person before anything else.
 3. Verdict `invalid`? Read `conflicts[].facts`. `helpsWhen` says which direction clears each one.
-4. Other proposals open? `analyze-branch-interactions`. It finds groups of three or more that no pairwise check shows.
+4. Want the whole picture, or how much room is left if everything happens? `analyze-branch-interactions`. It finds groups of three or more that no pairwise check shows.
 5. `solve-alternative-reality` with `branchId`, or `branchIds` for a combination. Each plan says what it changes and the least that still works.
 6. Show the person the plans. After they choose, `apply-alternative` with that `objective`.
 7. When the person asks for a decision, `create-decision-pull-request`, then `check-review-status` to see what it waits for. Reviewer comments arrive there. Revise and open a new review.
@@ -49,7 +49,7 @@ If a tool finds nothing or refuses the same request twice, stop and tell the per
 [{ "kind": "adjustField", "target": "svc_ledger", "field": "cutover", "by": -30 }]
 ```
 
-Use `adjustField` for relative moves; dates move in days. Two proposals that adjust the same field add up, while two that set it conflict. Take ids and field names from `get-organizational-state`, never from memory.
+Use `adjustField` for relative moves; dates move in days, so send a month as 30 and say so. Two proposals that adjust the same field add up, while two that set it conflict. Take ids and field names from `get-organizational-state`, never from memory.
 
 ## Do not
 
